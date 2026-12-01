@@ -69,3 +69,24 @@ if($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['editar'])) {
     header("Location: gerenciamento_de_clientes.php?abrir=" .$id);
     exit; 
 }
+
+//AGENDAR USUÁRIO
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['agendar'])){
+    $dataHora = trim($_POST['dataHora'] ?? "");
+    $status = trim($_POST['status'] ?? "");
+    $servico = trim($_POST['servico'] ?? "");
+    $cliente = trim($_POST['nome_cliente'] ?? "");
+
+    $sqlBuscaIdCliente = $conexao -> prepare("SELECT id FROM tb_usuarios WHERE nome = ?");
+    $sqlBuscaIdCliente -> bind_param("i", $cliente);
+    $sqlBuscaIdCliente -> execute();
+
+    $id = $sqlBuscaIdCliente -> get_result();
+
+    $sqlAgendarUsuario = $conexao -> prepare("INSERT INTO tb_atendimentos (data_hora, servicos, status, id_cliente) VALUES (?,?,?,?)");
+    $sqlAgendarUsuario -> bind_param("sssi", $dataHora, $servico, $status, $id);
+    $sqlAgendarUsuario -> execute();
+
+    header("Location: gerenciamento_de_clientes.php");
+    exit;
+}

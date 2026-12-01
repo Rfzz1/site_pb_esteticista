@@ -58,18 +58,14 @@ const botaoAbrirAgendamento = document.getElementById('botao-agendar-cliente');
 const fundoAgendamento = document.getElementById('modal-atendimento');
 const botaoFecharAgendamento = document.getElementById('fechar-modal-atendimento');
 const formAgendamento = document.querySelector('#modal-atendimento form');
+const campoCliente = document.getElementById('nomeCliente');
 
-function abrirModalAgendamento() {
+function abrirModalAgendamento(dados) {
     formAgendamento.reset();
     fecharPainel();
+    campoCliente.value = dados.nome;
     abrirModal(fundoAgendamento);
 }
-
-botaoAbrirAgendamento.addEventListener('click', function(event) {
-    abrirModalAgendamento();
-});
-
-acaoModal(fundoAgendamento, botaoFecharAgendamento);
 
 
 //======== Painel Cliente ===========
@@ -166,3 +162,9 @@ botaoAbrirCadastro.addEventListener('click', function(event) {
 });
 
 acaoModal(fundo, botaoFecharCadastro);
+
+botaoAbrirAgendamento.addEventListener('click', function(event) {
+    abrirModalAgendamento(clienteSelecionado);
+});
+
+acaoModal(fundoAgendamento, botaoFecharAgendamento);

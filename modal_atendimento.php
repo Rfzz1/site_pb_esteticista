@@ -48,13 +48,8 @@ $listaStatus = listarStatus($conexao);
                     <?php endforeach; ?>
                 </select>
 
-                <label for="id_cliente">Cliente</label><br>
-                <select name="id_cliente" id="id_cliente" class="select" required>
-                    <option value="">Selecione... </option>
-                    <?php while ($cliente = $resultadoBuscaClientes -> fetch_assoc()): ?>
-                            <option value="<?php echo htmlspecialchars($cliente['id'])?>"><?php echo htmlspecialchars($cliente['nome'])  ?></option>               
-                    <?php endwhile; ?>
-                </select>
+                <label for="nome_cliente">Cliente</label><br>
+                <input type="text" id="nomeCliente" name="nome_cliente" readonly>
 
                 <input class="submit" id="botao-salvar-atendimento" type="submit" value="AGENDAR" name="agendar">
             </form>

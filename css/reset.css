@@ -34,3 +34,10 @@ body {
     line-height: 1.5;
     /* Background, colors */
 }
+
+button, input, select, textarea {
+    font: inherit;
+    font-optical-sizing: inherit;
+    font-weight: inherit;
+    font-style: inherit;
+}

@@ -3,11 +3,6 @@ session_start();
 include 'conexao.php';
 include 'funcoes.php';
 
-$sql = $conexao -> prepare("SELECT * FROM tb_usuarios");
-$sql -> execute();
-
-$resultado = $sql -> get_result();
-
 $sqlBuscarUsuariosCadastrados = $conexao -> prepare("SELECT COUNT(*) AS clientes FROM tb_usuarios");
 $sqlBuscarUsuariosCadastrados -> execute();
 
@@ -18,6 +13,14 @@ if ($clientesTotal) {
 } else {
     die ("Não encontrado");
 }
+
+// ------ AGENDAMENTOS ------
+
+$sqlBuscaAtendimentosCliente = $conexao -> prepare("SELECT c.id, c.nome, c.email, c.telefone, c.cpf, min(a.data_hora) as proximo_atendimento FROM tb_usuarios c LEFT JOIN tb_atendimentos a ON a.id_cliente = c.id AND a.data_hora >= NOW() AND a.status = 'Agendado' GROUP BY c.id");
+
+$sqlBuscaAtendimentosCliente -> execute(); 
+
+$resultado = $sqlBuscaAtendimentosCliente -> get_result();
 
 ?>
 
@@ -98,7 +101,13 @@ if ($clientesTotal) {
                             </td>
                             <td><p><?php echo htmlspecialchars(formatarTelefone($cliente['telefone']))?></p></td>
                             <td><p><?php echo htmlspecialchars(trim($cliente['cpf']) ?? "")?></p></td>
-                            <td></td>
+                            <td><p><?php if ($cliente['proximo_atendimento'] == null) {
+                                echo 'Sem agendamento';
+                            } else {
+                                $agendamento = new DateTimeImmutable($cliente['proximo_atendimento']);
+                                echo $agendamento->format('d/m/Y H:i');
+                            }
+                            ?></p></td>
                         </tr>
 
                     <?php endwhile; ?>
