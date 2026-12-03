@@ -1,11 +1,12 @@
+/* PÁGINA INICIAL (LOGIN): layout em duas colunas e painel lateral com imagem */
 .container-global {
-    display:grid;
+    display: grid;
     grid-template-columns: 1.2fr 1fr;
     min-height: 100vh;
 }
 
 .container-lateral {
-    background-image: 
+    background-image:
         linear-gradient(to right, rgba(0,0,0,0.65) 15%, rgba(0,0,0,0) 70%),
         url(https://p2.trrsf.com/image/fget/cf/1200/1200/middle/images.terra.com/2024/01/08/fim-dos-furinhos-sksugoebglrr.jpg);
     background-size: cover;
@@ -20,35 +21,7 @@
     justify-content: space-between;
     align-items: flex-start;
     padding: 50px;
-    color:var(--branco);
-}
-
-.logo {
-    margin-bottom: 30px;
-}
-
-.logo p {
-    display: flex;          
-    align-items: center;     
-    gap: 0.5vw;                 
-    margin: 0;  
-    font-size: 18px;
-    line-height: 1;
-}             
-
-.logo img {
-    display: block;
-    cursor: pointer;        
-}
-
-.texto-logo {
-    margin-left: 0;  
-    color: var(--branco);   
-    cursor: pointer;
-}
-
-.texto-inferior {
-    font-size: 18px;
+    color: var(--branco);
 }
 
 .texto-pg-inicial {
@@ -64,4 +37,8 @@
 
 .titulo-pg-inicial {
     font-size: 50px;
+}
+
+.texto-inferior {
+    font-size: 18px;
 }

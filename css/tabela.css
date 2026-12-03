@@ -1,3 +1,4 @@
+/* TABELA: listagens (clientes e atendimentos) */
 table {
     width: var(--largura-tabela);
     border-collapse: separate;
@@ -30,7 +31,7 @@ table td {
 
 table th,
 table td {
-    padding: 14px 18px;    
+    padding: 14px 18px;
 }
 
 .botoes {
@@ -42,4 +43,25 @@ table td {
     align-content: center;
     flex-wrap: nowrap;
     flex-direction: row;
+}
+
+.email-cliente {
+    color: var(--oliva);
+}
+
+.linha-cliente {
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out 0s;
+}
+
+.linha-cliente:hover {
+    background-color: #c7ac6642;
+}
+
+.linha-selecionada td {
+    background-color: #c7ac6642;
+}
+
+.linha-selecionada td:first-child {
+    box-shadow: inset 3px 0 0 var(--dourado);
 }

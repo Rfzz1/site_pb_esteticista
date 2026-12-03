@@ -1,0 +1,25 @@
+/* MENSAGENS: avisos, erros e textos de confirmação */
+.container-links,
+.container-mensagens {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-content: center;
+    justify-content: center;
+    align-items: center;
+}
+
+.texto-mensagem {
+    color: rgb(199, 3, 3);
+    font-weight: 700;
+}
+
+.mensagem-excluir {
+    display: flex;
+    width: 90%;
+    flex-direction: column;
+    align-content: center;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}

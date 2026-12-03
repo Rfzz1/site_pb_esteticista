@@ -1,0 +1,25 @@
+/* LOGO: marca (imagem + nome), usada no cabeçalho lateral e na página inicial */
+.logo {
+    margin-bottom: 30px;
+}
+
+.logo p {
+    display: flex;
+    align-items: center;
+    gap: 0.5vw;
+    margin: 0;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.logo img {
+    display: block;
+    cursor: pointer;
+}
+
+.texto-logo {
+    color: var(--oliva);
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+}

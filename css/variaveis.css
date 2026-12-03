@@ -1,0 +1,17 @@
+/* VARIÁVEIS GLOBAIS: cores e medidas reutilizáveis */
+:root {
+    --altura-cabecalho: 10vh;
+    --largura-tabela: 77.6vw;
+    --dourado: #C9A54C;
+    --branco: #F7F5EF;
+    --verde: #0F3D2E;
+    --lavanda: #7E6B8F;
+    --oliva: #848161;
+    --cinza-claro: #E4E0D6;
+    --cinza-medio: #A8A296;
+    --cinza-escuro: #6B665C;
+    --borda: #ced4da;
+    --vermelho-claro: #F4E1DA;   /* fundo de alertas */
+    --vermelho: #B5533C;         /* erros, excluir, valores negativos */
+    --vermelho-escuro: #8F3F2D;  /* hover e texto sobre o fundo claro */
+}

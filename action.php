@@ -70,6 +70,23 @@ if($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['editar'])) {
     exit; 
 }
 
+//EXCLUIR USUARIO
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['excluir'])){
+    $id = trim($_POST['id_usuario'] ?? "");
+
+    if ($id === null || $id === false) {
+        header("Location: gerenciamento_de_clientes.php");
+        exit;    
+    }
+
+    $sqlExcluirCliente = $conexao -> prepare("DELETE FROM tb_usuarios WHERE id = ?");
+    $sqlExcluirCliente -> bind_param("i", $id);
+    $sqlExcluirCliente -> execute();
+
+    header("Location: gerenciamento_de_clientes.php");
+    exit;
+}
+
 //AGENDAR USUÁRIO
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['agendar'])){
     $data = trim($_POST['data'] ?? "");

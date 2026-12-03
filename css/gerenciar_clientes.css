@@ -1,3 +1,4 @@
+/* LAYOUT DAS PÁGINAS DE GERENCIAMENTO: estrutura, título e área de conteúdo */
 .cabecalho-conteudo {
     display: flex;
     flex-direction: row;
@@ -5,6 +6,17 @@
     align-content: center;
     justify-content: flex-start;
     align-items: flex-start;
+}
+
+.conteudo-global {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+    align-items: stretch;
+    padding-left: 50px;
+    position: relative;
 }
 
 .linha-titulo {
@@ -23,62 +35,6 @@
     font-size: 45px;
 }
 
-.conteudo-global {
-    display: flex;
-    flex-direction: column;
-    flex-wrap: wrap;
-    align-content: center;
-    justify-content: center;
-    align-items: stretch;
-    padding-left: 50px;
-    position: relative;
-}
-.cadastro-cliente-button {
-    padding: 10px;
-    border-radius: 8px;
-    background-color: var(--verde);
-    color: var(--branco);
-    width: 100%;
-    max-width: 200px;
-    font-size: 17px;
-    border: 1px solid var(--verde);
-    cursor: pointer;
-    display: flex;
-}
-
-.linha-titulo button {
-    display: inline-flex;   /* coloca ícone e texto lado a lado */
-    align-items: center;
-    justify-content: center;
-    font-weight: 510;
-    gap: 13px;          
-}
-
-.linha-titulo button i {
-    font-size: 1.1em;
-}
-
-.email-cliente {
-    color: var(--oliva);
-}
-
 .subtitulo-clientes {
     font-size: 18px;
-}
-
-.linha-cliente {
-    cursor: pointer;
-    transition: background-color 0.3s ease-in-out 0s;
-}
-
-.linha-cliente:hover {
-    background-color: #c7ac6642;
-}
-
-.linha-selecionada td {
-    background-color: #c7ac6642;
-}
-
-.linha-selecionada td:first-child {
-    box-shadow: inset 3px 0 0 var(--dourado);
 }

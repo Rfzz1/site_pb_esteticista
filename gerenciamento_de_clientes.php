@@ -30,8 +30,13 @@ $resultado = $sqlBuscaAtendimentosCliente -> get_result();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <link rel="stylesheet" href="css/variaveis.css">
     <link rel="stylesheet" href="css/reset.css">
-    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/utilitarios.css">
+    <link rel="stylesheet" href="css/logo.css">
+    <link rel="stylesheet" href="css/formularios.css">
+    <link rel="stylesheet" href="css/botoes.css">
+    <link rel="stylesheet" href="css/mensagens.css">
     <link rel="stylesheet" href="css/tabela.css">
     <link rel="stylesheet" href="css/cabecalho.css">
     <link rel="stylesheet" href="css/modal.css">

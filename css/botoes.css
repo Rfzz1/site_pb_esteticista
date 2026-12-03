@@ -1,0 +1,92 @@
+/* BOTÕES: todos os botões do sistema */
+
+/* Enviar formulário (input submit) */
+.submit {
+    background-color: var(--verde);
+    color: var(--branco);
+    font-weight: 800;
+}
+
+/* Botão "Cadastrar cliente" */
+.cadastro-cliente-button {
+    padding: 10px;
+    border-radius: 8px;
+    background-color: var(--verde);
+    color: var(--branco);
+    width: 100%;
+    max-width: 200px;
+    font-size: 17px;
+    border: 1px solid var(--verde);
+    cursor: pointer;
+    display: flex;
+}
+
+.linha-titulo button {
+    display: inline-flex;   /* coloca ícone e texto lado a lado */
+    align-items: center;
+    justify-content: center;
+    font-weight: 510;
+    gap: 13px;
+}
+
+.linha-titulo button i {
+    font-size: 1.1em;
+}
+
+/* Botões de ação do painel do cliente */
+.botoes-cliente {
+    display: flex;
+    flex-direction: column;
+    gap: 1vh;
+    width: 100%;
+}
+
+.botoes-cliente button {
+    border-radius: 10px;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 17px;
+    background-color: var(--verde);
+    color: var(--branco);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border: none;
+    display: inline-flex;   /* coloca ícone e texto lado a lado */
+    align-items: center;
+    justify-content: center;
+    font-weight: 510;
+    gap: 8px;
+}
+
+#botao-excluir-cliente {
+    background-color: var(--vermelho);
+}
+
+#botao-cancelar-exclusao {
+    background-color: var(--cinza-escuro);
+    color: var(--branco);
+    border: 1px solid var(--borda);
+    padding: 8px;
+    border-radius: 8px;
+    font-size: 16px;
+    font: inherit;
+    font-optical-sizing: inherit;
+    font-weight: inherit;
+    font-style: inherit;
+}
+
+/* Botão de fechar (X) de modais e painel */
+.botao-fechar {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 21px;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 5px;
+}
+
+.botao-fechar:hover {
+    background-color: rgba(201, 199, 199, 0.507);
+}

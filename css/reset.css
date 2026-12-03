@@ -1,19 +1,4 @@
-:root {
-    --altura-cabecalho: 10vh;
-    --largura-tabela: 77.6vw;
-    --dourado: #C9A54C;
-    --branco: #F7F5EF;
-    --verde: #0F3D2E;
-    --lavanda: #7E6B8F;
-    --oliva: #848161;
-    --cinza-claro: #E4E0D6;
-    --cinza-medio: #A8A296;
-    --cinza-escuro: #6B665C;
-    --borda: #ced4da;
-    --vermelho: rgb(177, 32, 32);
-}
-
-
+/* RESET E BASE: normalização e estilos padrão de html/body */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -21,7 +6,6 @@
 }
 
 html {
-
     font-size: 20px;
 }
 
@@ -33,7 +17,6 @@ body {
     background-color: var(--branco);
     color: var(--oliva);
     line-height: 1.5;
-    /* Background, colors */
 }
 
 button, input, select, textarea {
