@@ -123,6 +123,7 @@ $resultado = $sqlBuscaAtendimentosCliente -> get_result();
 <?php include 'painel_cliente.php'; ?>
 <?php include 'modal_cliente.php'; ?>
 <?php include 'modal_atendimento.php'; ?>
+<?php include 'modal_excluir.php'; ?>
 <script src="js/modal.js" defer></script>
 <script src="js/script_cliente.js" defer></script>
 <script src="js/script_mascaras.js" defer></script>

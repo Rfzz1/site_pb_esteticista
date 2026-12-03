@@ -2,7 +2,7 @@
 
 session_start();
 if (!isset($_SESSION['usuario_id'])) {
-    header('index.php');
+    header('Location: index.php');
     exit;
 }
 include 'conexao.php';
