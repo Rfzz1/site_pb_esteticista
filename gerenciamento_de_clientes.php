@@ -16,7 +16,7 @@ if ($clientesTotal) {
 
 // ------ AGENDAMENTOS ------
 
-$sqlBuscaAtendimentosCliente = $conexao -> prepare("SELECT c.id, c.nome, c.email, c.telefone, c.cpf, min(a.data_hora) as proximo_atendimento FROM tb_usuarios c LEFT JOIN tb_atendimentos a ON a.id_cliente = c.id AND a.data_hora >= NOW() AND a.status = 'Agendado' GROUP BY c.id");
+$sqlBuscaAtendimentosCliente = $conexao -> prepare("SELECT c.id, c.nome, c.email, c.telefone, c.cpf, min(TIMESTAMP(a.data, a.horario)) as proximo_atendimento FROM tb_usuarios c LEFT JOIN tb_atendimentos a ON a.id_cliente = c.id AND TIMESTAMP(a.data, a.horario) >= NOW() AND a.status IN ('AGENDADO', 'REAGENDADO', 'EM ABERTO') GROUP BY c.id");
 
 $sqlBuscaAtendimentosCliente -> execute(); 
 

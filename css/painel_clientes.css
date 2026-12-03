@@ -67,6 +67,10 @@
     gap: 8px;   
 }
 
+#botao-excluir-cliente {
+    background-color: var(--vermelho);
+}
+
 .dado {
     margin-left: 0.8vw;
     color: var(--verde);

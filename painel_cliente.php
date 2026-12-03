@@ -28,6 +28,10 @@
                     <i class="bi bi-pencil"></i>
                     Editar Dados
                 </button>
+                <button type="button" id="botao-excluir-cliente">
+                    <i class="bi bi-trash"></i>
+                    Excluir Cliente
+                </button>
             </section>
 
         </aside>

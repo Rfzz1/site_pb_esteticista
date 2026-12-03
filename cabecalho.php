@@ -37,7 +37,7 @@ function ativo($pagina, $paginaAtual) {
                         <i class="bi bi-person"></i>
                         Clientes
                     </a>
-                    <a class="botao-menu<?= ativo('', $paginaAtual) ?>" href="">
+                    <a class="botao-menu<?= ativo('', $paginaAtual) ?>" href="gerenciamento_de_atendimentos.php">
                         <i class="bi bi-calendar-check"></i>
                         Atendimentos
                     </a>                                                                       

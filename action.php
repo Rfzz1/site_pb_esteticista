@@ -72,7 +72,8 @@ if($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['editar'])) {
 
 //AGENDAR USUÁRIO
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['agendar'])){
-    $dataHora = trim($_POST['dataHora'] ?? "");
+    $data = trim($_POST['data'] ?? "");
+    $hora = trim($_POST['horario'] ?? "");
     $status = trim($_POST['status'] ?? "");
     $servico = trim($_POST['servico'] ?? "");
     $cliente = trim($_POST['nome_cliente'] ?? "");
@@ -82,9 +83,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['agendar'])){
     $sqlBuscaIdCliente -> execute();
 
     $id = $sqlBuscaIdCliente -> get_result();
+    $agora = new DateTime();
 
-    $sqlAgendarUsuario = $conexao -> prepare("INSERT INTO tb_atendimentos (data_hora, servicos, status, id_cliente) VALUES (?,?,?,?)");
-    $sqlAgendarUsuario -> bind_param("sssi", $dataHora, $servico, $status, $id);
+    $dataHora = "$data $hora";
+    $dt = DateTime::createFromFormat('d/m/y H:i', $dataHora);
+
+    $invalido = $id === null || $id === false
+        || $agora < $dt;
+
+    if ($invalido) {
+        header("Location: gerenciamento_de_clientes.php");
+        exit;
+    }
+
+    $sqlAgendarUsuario = $conexao -> prepare("INSERT INTO tb_atendimentos (data, horario, servicos, status, id_cliente) VALUES (?,?,?,?,?)");
+    $sqlAgendarUsuario -> bind_param("ssssi", $data, $hora, $servico, $status, $id);
     $sqlAgendarUsuario -> execute();
 
     header("Location: gerenciamento_de_clientes.php");

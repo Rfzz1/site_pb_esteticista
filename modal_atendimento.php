@@ -29,8 +29,11 @@ $listaStatus = listarStatus($conexao);
 
             <form action="action.php" method="post">
 
-                <label for="dataHora">Data e Hora</label><br>
-                <input type="datetime-local" id="dataHora" name="dataHora" required>
+                <label for="data">Data</label><br>
+                <input type="date" id="data" name="data" required>
+
+                <label for="horario">Hora</label><br>
+                <input type="time" id="horario" name="horario" required>
 
                 <label for="status">Status Atendimento</label><br>
                 <select name="status" id="status" class="select" required>
